@@ -1,0 +1,146 @@
+/* Importando fontes com um toque mais pessoal e manuscrito */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Caveat:wght@400;700&family=Montserrat:wght@300&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f1ea;
+    color: #4a4a4a;
+    margin: 0;
+    padding: 20px 20px 60px 20px;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; /* Previne scroll horizontal por causa dos balões */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8em, 6vw, 4em);
+    font-weight: 700;
+    color: #8c7a6b;
+    margin-bottom: 10px;
+}
+
+header p.subtitle, footer p {
+    font-size: clamp(1em, 2.5vw, 1.2em);
+    font-weight: 300;
+    color: #6d6875;
+    margin-top: 0;
+    margin-bottom: 60px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5em;
+    color: #333;
+    margin-top: 70px;
+    margin-bottom: 50px;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+    padding: 10px 25px;
+    z-index: 1;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e0c5a3;
+    z-index: -1;
+    transform: rotate(-1.5deg);
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.gallery-item {
+    background-color: white;
+    padding: 15px 15px 70px 15px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    width: 280px;
+    height: 320px;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 7px 7px 20px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: blur(5px);
+    transition: filter 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item img.is-active {
+    filter: blur(0);
+}
+
+.caption {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5em;
+    color: #555;
+}
+
+/* === ESTILOS DOS BALÕES DE VERDADE === */
+
+#balloon-container {
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.balloon {
+    width: 80px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    bottom: -150px;
+    animation: floatUp 12s infinite linear;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+    100% {
+        transform: translateY(-120vh) rotate(720deg);
+    }
+}
